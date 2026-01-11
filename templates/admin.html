@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h1>
+        🛠️ Admin Panel – Car Management
+        <a href="/dashboard" class="logout">Back to Dashboard</a>
+    </h1>
+</div>
+
+<div class="container">
+
+    <!-- ADD CAR -->
+    <div class="admin-box">
+        <h3>Add New Car</h3>
+        <form method="post" action="/admin/add">
+            <input name="manufacturer_id" placeholder="Manufacturer ID" required>
+            <input name="model_name" placeholder="Model Name" required>
+            <input name="price" placeholder="Price" required>
+            <input name="fuel_type" placeholder="Fuel Type">
+            <input name="transmission" placeholder="Transmission">
+            <input name="mileage" placeholder="Mileage">
+            <input name="engine" placeholder="Engine">
+            <input name="seating" placeholder="Seating">
+            <input name="description" placeholder="Features">
+            <button>Add Car</button>
+        </form>
+    </div>
+
+    <!-- UPDATE / DELETE -->
+    <div class="admin-box">
+        <h3>Update / Delete Cars</h3>
+
+        {% for c in cars %}
+        <form method="post" action="/admin/update/{{ c.car_id }}">
+            <b>{{ c.brand }} {{ c.model_name }}</b>
+
+            <input name="price" placeholder="New Price">
+            <input name="fuel_type" placeholder="Fuel Type">
+            <input name="transmission" placeholder="Transmission">
+            <input name="mileage" placeholder="Mileage">
+            <input name="engine" placeholder="Engine">
+            <input name="seating" placeholder="Seating">
+            <input name="description" placeholder="Features">
+
+            <button>Update</button>
+            <a href="/admin/delete/{{ c.car_id }}" style="color:red;">Delete</a>
+        </form>
+        <hr>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

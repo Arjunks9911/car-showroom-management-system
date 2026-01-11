@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Car</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                rgba(0,0,0,0.7),
+                rgba(0,0,0,0.7)
+            ),
+            url("https://images.unsplash.com/photo-1493238792000-8113da705763");
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .form-box {
+            width: 500px;
+            margin: 40px auto;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px black;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff9800;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff9800;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e68900;
+        }
+
+        a {
+            color: #ff9800;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>➕ Add New Car</h2>
+
+    <form method="POST">
+        <input name="brand" placeholder="Brand (e.g. Tata)" required>
+        <input name="model" placeholder="Model (e.g. Nexon)" required>
+        <input name="fuel" placeholder="Fuel Type (Petrol/Diesel/Electric)" required>
+        <input name="transmission" placeholder="Transmission (Manual/Automatic)" required>
+        <input name="mileage" placeholder="Mileage (e.g. 23 kmpl)" required>
+        <input name="price" placeholder="Price (e.g. ₹8–15 Lakh)" required>
+        <input name="engine" placeholder="Engine (e.g. 1.2L Turbo)">
+        <textarea name="safety" placeholder="Safety Features (Airbags, NCAP, etc)"></textarea>
+        <textarea name="features" placeholder="Other Features (Sunroof, ADAS, etc)"></textarea>
+        <input name="exterior_image" placeholder="Exterior Image URL">
+        <input name="interior_image" placeholder="Interior Image URL">
+
+        <button type="submit">Add Car</button>
+    </form>
+
+    <br>
+    <center><a href="/dashboard">⬅ Back to Dashboard</a></center>
+</div>
+
+</body>
+</html>

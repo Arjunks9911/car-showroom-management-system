@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Showroom</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h1>
+        🚘 Indian Car Showroom
+        <a href="/logout" class="logout">Logout</a>
+    </h1>
+</div>
+
+<div class="container">
+
+<form method="get" class="admin-box">
+    <h3>Filter Cars</h3>
+
+    Brand:
+    <select name="brand">
+        <option value="">All</option>
+        {% for b in brands %}
+        <option value="{{ b.name }}">{{ b.name }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    Price Range:
+    <input type="number" name="min_price" placeholder="Min">
+    <input type="number" name="max_price" placeholder="Max">
+
+    <br><br>
+    <button>Apply Filter</button>
+</form>
+
+<div class="car-grid">
+{% for car in cars %}
+<div class="car-card">
+
+<img src="https://tse4.mm.bing.net/th?q={{ car.brand }} {{ car.model_name }} exterior car&w=400&h=250&c=7">
+<img src="https://tse3.mm.bing.net/th?q={{ car.brand }} {{ car.model_name }} interior dashboard&w=400&h=250&c=7">
+
+<div class="car-info">
+    <h3>{{ car.brand }} {{ car.model_name }}</h3>
+    <p class="price">₹ {{ car.price }}</p>
+
+    <p><b>Engine:</b> {{ car.engine }}</p>
+    <p><b>Fuel:</b> {{ car.fuel_type }}</p>
+    <p><b>Transmission:</b> {{ car.transmission }}</p>
+    <p><b>Mileage:</b> {{ car.mileage }}</p>
+    <p><b>Seating:</b> {{ car.seating }}</p>
+
+    <p><b>Safety:</b> Airbags, ABS, EBD</p>
+    <p><b>Comfort:</b> AC, infotainment, power windows</p>
+    <p><b>Design:</b> Modern exterior & interiors</p>
+</div>
+
+</div>
+{% endfor %}
+</div>
+
+{% if session.role == 'admin' %}
+<div style="text-align:center;margin-top:20px;">
+    <a href="/admin" style="color:orange;">Go to Admin Panel</a>
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Verification</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container" style="max-width:420px; margin-top:120px;">
+    <div class="car-card">
+
+        <h2 style="text-align:center; color:orange;">
+            🛠️ Admin Access
+        </h2>
+
+        <p style="text-align:center; font-size:14px; color:#ccc;">
+            Authorized personnel only
+        </p>
+
+        <form method="post">
+            <input
+                type="password"
+                name="admin_pass"
+                placeholder="Enter Admin Password"
+                required
+            >
+
+            <button style="margin-top:10px;">
+                Enter Admin Panel
+            </button>
+        </form>
+
+        {% if error %}
+        <p style="color:red; text-align:center; margin-top:10px;">
+            {{ error }}
+        </p>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
